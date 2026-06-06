@@ -1,0 +1,23 @@
+.mobile-menu-toggle { display: none; }
+
+@media (max-width: 768px) {
+    .container { padding: 0 16px; }
+    .mobile-menu-toggle { display: block; }
+    .nav { display: none; width: 100%; order: 3; }
+    .nav.open { display: block; }
+    .nav__list { flex-direction: column; gap: 0; padding: 1rem 0; }
+    .stats-grid { grid-template-columns: 1fr; gap: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .schedule-table, .schedule-table thead, .schedule-table tbody, .schedule-table th, .schedule-table td, .schedule-table tr { display: block; }
+    .schedule-table thead { display: none; }
+    .schedule-table tr { margin-bottom: 1rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 0.75rem; }
+    .schedule-table td { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem; border: none; border-bottom: 1px solid var(--border-color); }
+    .schedule-table td:last-child { border-bottom: none; }
+    .schedule-table td::before { content: attr(data-label); font-weight: 600; color: var(--accent-color); width: 40%; }
+    .action-buttons { flex-direction: column; }
+    .btn { width: 100%; }
+    .modal__content { padding: 1.25rem; width: 95%; }
+}

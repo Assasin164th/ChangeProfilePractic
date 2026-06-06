@@ -1,0 +1,18 @@
+body.light-theme {
+    --bg-primary: #f5f7ff;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-primary: #1a1f3a;
+    --text-secondary: #5a61a0;
+    --border-color: #e2e6f0;
+    --accent-color: #0099cc;
+    --accent-hover: #00aadd;
+    --header-bg: rgba(255,255,255,0.98);
+    --footer-bg: #f5f7ff;
+}
+
+:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); border-radius: 10px; }
+::-webkit-scrollbar-thumb { background: var(--accent-color); border-radius: 10px; }

@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Электронный помощник колледжа</title>
-    <link rel="stylesheet" href="styles.css">
-    <!-- Font Awesome для иконок (для красоты) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
-    <!-- Шапка сайта -->
     <header class="header">
         <div class="container header__container">
             <div class="logo">
@@ -20,14 +21,7 @@
                 <i class="fas fa-bars"></i>
             </button>
             <nav class="nav" id="mainNav">
-                <ul class="nav__list">
-                    <li class="nav__item"><a href="#" data-page="dashboard" class="nav__link"><i class="fas fa-tachometer-alt"></i> <span>Главная</span></a></li>
-                    <li class="nav__item"><a href="#" data-page="schedule" class="nav__link"><i class="fas fa-calendar-alt"></i> <span>Расписание</span></a></li>
-                    <li class="nav__item"><a href="#" data-page="requests" class="nav__link"><i class="fas fa-file-alt"></i> <span>Заявки</span></a></li>
-                    <li class="nav__item"><a href="#" data-page="profile" class="nav__link"><i class="fas fa-user"></i> <span>Профиль</span></a></li>
-                    <li class="nav__item" id="adminNavItem" style="display: none;"><a href="#" data-page="admin" class="nav__link"><i class="fas fa-user-shield"></i> <span>Админ панель</span></a></li>
-                    <li class="nav__item"><a href="#" id="logoutBtn" class="nav__link"><i class="fas fa-sign-out-alt"></i> <span>Выйти</span></a></li>
-                </ul>
+                <ul class="nav__list" id="mainNavList"></ul>
             </nav>
             <button class="theme-toggle" id="themeToggle" aria-label="Тёмная тема">
                 <i class="fas fa-moon"></i>
@@ -35,23 +29,12 @@
         </div>
     </header>
 
-    <!-- Основной контент -->
     <main class="main">
         <div class="container">
-            <div id="pageContent">
-                <!-- Сюда динамически загружаются страницы -->
-            </div>
+            <div id="pageContent"></div>
         </div>
     </main>
-
-    <!-- Подвал -->
-    <footer class="footer">
-        <div class="container">
-            <p>&copy; 2025 Электронный помощник колледжа. Учебная практика.</p>
-        </div>
-    </footer>
-
-    <!-- Модальное окно (общее) -->
+    
     <div id="modal" class="modal" style="display: none;">
         <div class="modal__overlay"></div>
         <div class="modal__content">
@@ -60,188 +43,17 @@
         </div>
     </div>
 
-    <!-- Шаблоны страниц (скрыты) - используются для начальной загрузки -->
-    <template id="loginPageTemplate">
-        <div class="auth-page">
-            <div class="auth-card">
-                <h2>Вход в систему</h2>
-                <div class="tabs">
-                    <button class="tab-btn active" data-tab="login">Вход</button>
-                    <button class="tab-btn" data-tab="register">Регистрация</button>
-                </div>
-                <form id="loginForm" class="auth-form">
-                    <div class="form-group">
-                        <label for="loginUsername">Логин</label>
-                        <input type="text" id="loginUsername" required placeholder="Введите логин">
-                    </div>
-                    <div class="form-group">
-                        <label for="loginPassword">Пароль</label>
-                        <input type="password" id="loginPassword" required placeholder="Введите пароль">
-                    </div>
-                    <div id="loginError" class="error-message"></div>
-                    <button type="submit" class="btn btn-primary">Войти</button>
-                </form>
-                <form id="registerForm" class="auth-form" style="display: none;">
-                    <div class="form-group">
-                        <label for="regFullname">ФИО</label>
-                        <input type="text" id="regFullname" required placeholder="Иванов Иван Иванович">
-                    </div>
-                    <div class="form-group">
-                        <label for="regGroup">Группа</label>
-                        <input type="text" id="regGroup" required placeholder="ИСП-23">
-                    </div>
-                    <div class="form-group">
-                        <label for="regEmail">Email</label>
-                        <input type="email" id="regEmail" required placeholder="student@college.ru">
-                    </div>
-                    <div class="form-group">
-                        <label for="regUsername">Логин</label>
-                        <input type="text" id="regUsername" required placeholder="логин">
-                    </div>
-                    <div class="form-group">
-                        <label for="regPassword">Пароль</label>
-                        <input type="password" id="regPassword" required placeholder="минимум 4 символа" minlength="4">
-                    </div>
-                    <div class="form-group">
-                        <label for="regAvatar">Аватар (URL)</label>
-                        <input type="url" id="regAvatar" placeholder="https://example.com/avatar.jpg">
-                    </div>
-                    <div id="regError" class="error-message"></div>
-                    <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
-                </form>
-            </div>
-        </div>
-    </template>
-
-    <template id="dashboardPageTemplate">
-        <div class="dashboard">
-            <h1>Добро пожаловать, <span id="welcomeName"></span>!</h1>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <i class="fas fa-calendar-week"></i>
-                    <h3>Сегодня</h3>
-                    <p id="todayDate"></p>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-chalkboard"></i>
-                    <h3>Текущая пара</h3>
-                    <p id="currentLesson">Нет пар</p>
-                </div>
-                <div class="stat-card">
-                    <i class="fas fa-file-alt"></i>
-                    <h3>Активные заявки</h3>
-                    <p id="activeRequestsCount">0</p>
-                </div>
-            </div>
-            <section class="quick-actions">
-                <h2>Быстрые действия</h2>
-                <div class="action-buttons">
-                    <button class="btn btn-outline" data-nav="schedule"><i class="fas fa-calendar"></i> Расписание</button>
-                    <button class="btn btn-outline" data-nav="requests"><i class="fas fa-plus-circle"></i> Новая заявка</button>
-                    <button class="btn btn-outline" data-nav="profile"><i class="fas fa-user-edit"></i> Редактировать профиль</button>
-                </div>
-            </section>
-        </div>
-    </template>
-
-    <template id="schedulePageTemplate">
-        <div class="schedule-page">
-            <h1>Расписание занятий</h1>
-            <div class="schedule-filters">
-                <div class="form-group">
-                    <label for="groupFilter">Группа</label>
-                    <select id="groupFilter" class="filter-select"></select>
-                </div>
-            </div>
-            <div class="week-tabs" id="weekTabs"></div>
-            <div class="schedule-table-container">
-                <table class="schedule-table" id="scheduleTable">
-                    <thead>
-                        <tr><th>Время</th><th>Предмет</th><th>Преподаватель</th><th>Аудитория</th></tr>
-                    </thead>
-                    <tbody id="scheduleBody"></tbody>
-                </table>
-            </div>
-        </div>
-    </template>
-
-    <template id="requestsPageTemplate">
-        <div class="requests-page">
-            <h1>Мои заявки на справки</h1>
-            <button class="btn btn-primary" id="newRequestBtn"><i class="fas fa-plus"></i> Создать заявку</button>
-            <div class="request-filters">
-                <button class="filter-btn active" data-status="all">Все</button>
-                <button class="filter-btn" data-status="pending">На рассмотрении</button>
-                <button class="filter-btn" data-status="ready">Готово</button>
-                <button class="filter-btn" data-status="rejected">Отклонено</button>
-                <button class="filter-btn" data-status="cancelled">Отменено</button>
-            </div>
-            <div class="requests-list" id="requestsList"></div>
-        </div>
-    </template>
-
-    <template id="profilePageTemplate">
-        <div class="profile-page">
-            <h1>Профиль пользователя</h1>
-            <div class="profile-card">
-                <div class="avatar-container">
-                    <img id="profileAvatar" src="" alt="Аватар пользователя" class="profile-avatar">
-                </div>
-                <form id="profileForm">
-                    <div class="form-group">
-                        <label for="profileFullname">ФИО</label>
-                        <input type="text" id="profileFullname" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="profileGroup">Группа</label>
-                        <input type="text" id="profileGroup" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="profileEmail">Email</label>
-                        <input type="email" id="profileEmail" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="profileAvatarUrl">Аватар (URL)</label>
-                        <input type="url" id="profileAvatarUrl">
-                    </div>
-                    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
-                    <div id="profileMessage" class="success-message"></div>
-                </form>
-            </div>
-        </div>
-    </template>
-
-    <template id="adminPageTemplate">
-        <div class="admin-page">
-            <h1>Панель администратора</h1>
-            <p>Управление заявками всех пользователей</p>
-            <div class="admin-requests" id="adminRequestsList"></div>
-        </div>
-    </template>
-
-    <template id="requestFormModal">
-        <h2>Создание заявки</h2>
-        <form id="createRequestForm">
-            <div class="form-group">
-                <label for="requestType">Тип справки</label>
-                <select id="requestType" required>
-                    <option value="Справка об обучении">Справка об обучении</option>
-                    <option value="Академическая справка">Академическая справка</option>
-                    <option value="Справка для ГИБДД">Справка для ГИБДД</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="requestReason">Причина</label>
-                <textarea id="requestReason" rows="3" required minlength="10" placeholder="Укажите причину (не менее 10 символов)"></textarea>
-                <div id="reasonError" class="error-message"></div>
-            </div>
-            <div class="modal-buttons">
-                <button type="button" class="btn btn-secondary" id="cancelModalBtn">Отмена</button>
-                <button type="submit" class="btn btn-primary">Отправить</button>
-            </div>
-        </form>
-    </template>
-
-    <script src="script.js"></script>
+    <script src="js/constants.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/pages/dashboard.js"></script>
+    <script src="js/pages/schedule.js"></script>
+    <script src="js/pages/requests.js"></script>
+    <script src="js/pages/profile.js"></script>
+    <script src="js/pages/admin.js"></script>
+    <script src="js/pages/education.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/app.js"></script>
 </body>
 </html>
